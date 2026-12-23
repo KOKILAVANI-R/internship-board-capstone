@@ -1,0 +1,43 @@
+
+> internship-board-api@1.0.0 test
+> node --test --test-reporter=spec
+
+✔ list uses the envelope and the default page size (67.393175ms)
+✔ last page and ordering by id (17.01026ms)
+✔ filters: domain, mode and q (33.496744ms)
+✔ bad page numbers are 400 (39.449644ms)
+✔ detail and 404 (21.448938ms)
+✔ create returns 201 with a Location header (73.394571ms)
+✔ create rejects bad input with details per field (7.689281ms)
+✔ create rejects missing and unknown fields (7.939813ms)
+✔ duplicate id is 409 (13.792625ms)
+✔ patch changes only what was sent (6.787621ms)
+✔ patch validates, refuses id changes and 404s (9.94984ms)
+✔ delete is 204, then 404 (17.855808ms)
+✔ broken JSON and unknown routes keep the error envelope (20.306037ms)
+✔ health and readiness answer 200 with the envelope (68.957376ms)
+{"level":"error","msg":"readiness failed","error":"no such table: internships"}
+✔ readiness is 503 when the database is broken (23.973508ms)
+✔ request log has method, path, status and time, never the query or body (67.009712ms)
+✔ shared rules: names, emails and URLs (1.536647ms)
+✔ security headers on every response (61.57243ms)
+application saved internship=INT-101 id=1
+✔ a good application is saved (201) (29.946907ms)
+✔ bad applications are refused with field details (400) (29.272086ms)
+application saved internship=INT-102 id=1
+✔ duplicates (any letter case) and closed internships are 409; unknown is 404 (40.595101ms)
+application saved internship=INT-103 id=1
+application saved internship=INT-103 id=2
+application saved internship=INT-103 id=3
+✔ rate limit answers 429 with Retry-After (78.959559ms)
+✔ search input cannot change the SQL (13.347158ms)
+✔ logs never contain the applicant's details (10.09055ms)
+✔ fetchJson retries 5xx and network errors, but not 4xx (10.251304ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1194.079586

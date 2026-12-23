@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: internship-board
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/ready
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0

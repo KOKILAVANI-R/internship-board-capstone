@@ -1,0 +1,51 @@
+/* Mobile first. Colors pass WCAG AA contrast in light and dark. */
+:root {
+  --bg: #f6f7fb; --card: #ffffff; --fg: #1b1f2a; --muted: #4f5868; --line: #d5d9e3;
+  --brand: #3b3fd8; --brand-fg: #ffffff; --danger: #b42318;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #12141a; --card: #1c1f28; --fg: #eceef4; --muted: #a9b0c0; --line: #343949; --brand: #8f93ff; --brand-fg: #10121a; --danger: #ff8a7d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+.top, main { max-width: 960px; margin: 0 auto; padding: 16px; }
+.top { padding-bottom: 0; }
+h1 { margin: 8px 0 0; font-size: 1.7rem; }
+.muted { color: var(--muted); margin: 4px 0 0; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--card); padding: 8px 12px; z-index: 10; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.filters { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 12px; align-items: end; }
+.field { display: grid; gap: 4px; }
+label { font-weight: 600; }
+input, select, textarea, button { font: inherit; }
+input, select, textarea { width: 100%; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--brand); color: var(--brand-fg); font-weight: 600; cursor: pointer; }
+button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+button[disabled] { opacity: .6; cursor: not-allowed; }
+#status { margin: 12px 0; min-height: 1.5em; }
+#status button { margin-left: 8px; min-height: 36px; padding: 4px 14px; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.card h2 { margin: 0; font-size: 1.15rem; }
+.card p { margin: 0; }
+.card p:nth-of-type(1), .card p:nth-of-type(4) { color: var(--muted); font-size: .92rem; }
+.card button { margin-top: 8px; align-self: flex-start; }
+
+dialog { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog h2 { margin-top: 0; }
+dialog .field { margin-bottom: 12px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.error { color: var(--danger); margin: 4px 0 0; font-weight: 500; }
+[aria-invalid="true"] { border-color: var(--danger); border-width: 2px; }
+#form-status { min-height: 1.5em; margin: 0 0 8px; }
+
+@media (min-width: 640px) {
+  .filters { grid-template-columns: 2fr 1.5fr 1fr auto; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
